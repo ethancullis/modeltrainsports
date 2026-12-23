@@ -1,1 +1,70 @@
-const form=document.querySelector('#sim');function poisson(lambda){let k=0,p=1,L=Math.exp(-lambda);do{k++;p*=Math.random()}while(p>L);return k-1}form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const a=Number(document.querySelector('#home').value),b=Number(document.querySelector('#away').value);if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<0||a>15||b>15)return;let h=0,w=0,t=0;for(let i=0;i<10000;i++){const x=poisson(a),y=poisson(b);if(x>y)h++;else if(x<y)w++;else t++}const pct=n=>(n/100).toFixed(2)+'%';document.querySelector('#result').textContent='Home win: '+pct(h)+' | Away win: '+pct(w)+' | Tie: '+pct(t);document.querySelector('#bar').style.width=pct(h);document.querySelector('#detail').textContent='10,000 independent trials. Green bar represents home regulation wins. Sampling variation is expected.'});
+/* DOM wiring for the simulation sandbox. Model logic lives in simcore.js. */
+(function () {
+  'use strict';
+
+  const Sim = window.ModelTrainSim;
+  const form = document.querySelector('#sim');
+  if (!Sim || !form) return;
+
+  const homeInput = document.querySelector('#home');
+  const awayInput = document.querySelector('#away');
+  const status = document.querySelector('#sim-status');
+  const output = document.querySelector('#sim-output');
+  const bar = document.querySelector('#bar');
+
+  const cells = {
+    exact: {
+      home: document.querySelector('#exact-home'),
+      tie: document.querySelector('#exact-tie'),
+      away: document.querySelector('#exact-away'),
+    },
+    sim: {
+      home: document.querySelector('#sim-home'),
+      tie: document.querySelector('#sim-tie'),
+      away: document.querySelector('#sim-away'),
+    },
+  };
+
+  const segs = {
+    home: bar.querySelector('.seg-home'),
+    tie: bar.querySelector('.seg-tie'),
+    away: bar.querySelector('.seg-away'),
+  };
+
+  // Results belong to the inputs that produced them: clear them as soon as an input changes.
+  [homeInput, awayInput].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (output.hidden) return;
+      output.hidden = true;
+      status.textContent = 'Inputs changed. Run the simulation again to see regulation outcomes.';
+    });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const homeXg = Number(homeInput.value);
+    const awayXg = Number(awayInput.value);
+    if (!Sim.isValidXg(homeXg) || !Sim.isValidXg(awayXg)) {
+      status.textContent = 'Enter expected goals between 0 and 15 for both teams.';
+      return;
+    }
+
+    const exact = Sim.exactRegulation(homeXg, awayXg);
+    const sim = Sim.simulateRegulation(homeXg, awayXg, Sim.DEFAULT_TRIALS);
+
+    ['home', 'tie', 'away'].forEach(function (key) {
+      cells.exact[key].textContent = Sim.formatPercent(exact[key]);
+      cells.sim[key].textContent = Sim.formatPercent(sim.shares[key]);
+      // Bar shows the exact model probabilities; widths set via CSSOM (allowed under the CSP).
+      segs[key].style.width = (exact[key] * 100).toFixed(2) + '%';
+    });
+
+    output.hidden = false;
+    status.textContent =
+      'Home ' + homeXg + ' xG vs away ' + awayXg + ' xG. Home regulation win ' + Sim.formatPercent(exact.home) +
+      ', tie after regulation ' + Sim.formatPercent(exact.tie) +
+      ', away regulation win ' + Sim.formatPercent(exact.away) + '.';
+  });
+})();
