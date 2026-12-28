@@ -20,4 +20,4 @@ The simulator's model logic lives in `public/simcore.js` (pure functions, seedab
 
 ## Shared files
 
-`public/style.css`, `public/_headers`, `public/logo.svg`, the PNG icons and `BRAND-AND-ROADMAP.md` are kept identical with the modeltrainanalytics repository. Change them in both.
+`public/style.css`, `public/fonts/`, `public/_headers`, `public/logo.svg`, the PNG icons and `BRAND-AND-ROADMAP.md` are kept identical with the modeltrainanalytics repository. Change them in both.

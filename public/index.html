@@ -6,7 +6,7 @@
   <title>ModelTrain Sports | Every game teaches us something</title>
   <meta name="description" content="ModelTrain Sports: probabilistic game forecasts in development, plus an interactive hockey simulation sandbox you can try now.">
   <link rel="canonical" href="https://modeltrainsports.com/">
-  <meta name="theme-color" content="#101916">
+  <meta name="theme-color" content="#53c99b">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,111 +20,102 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ModelTrain Sports wordmark with the tagline Every game teaches us something.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header>
+  <header class="green">
     <a class="brand" href="/">
-      <img src="/logo.svg" width="46" height="46" alt="">
-      <span>MODEL<em>TRAIN</em><small>SPORTS</small></span>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M9 42V15H23V42H55V31L45 23H23M43 23V14H49V27M7 42H57V48H7Z"/><circle cx="17" cy="53" r="5"/><circle cx="45" cy="53" r="5"/><path d="M27 35L34 28L40 33L47 27"/></g></svg>
+      <span>MODELTRAIN <span>Sports</span></span>
     </a>
     <nav aria-label="Main navigation">
       <a href="#predictions">Predictions</a>
-      <a href="#simulator">Simulations</a>
+      <a href="#simulator">Simulator</a>
       <a href="#record">Track Record</a>
-      <a href="https://modeltrainanalytics.com">Analytics ↗</a>
+      <a href="https://modeltrainanalytics.com">Analytics</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="eyebrow">ModelTrain Sports / Preview</div>
-      <h1>Beyond the <em>box score.</em></h1>
-      <p class="lead">Explore the probabilities behind the game. Our sports forecasting platform is in development, with an interactive simulation sandbox available now.</p>
-      <div class="actions">
-        <a class="button" href="#simulator">Run a simulation</a>
-        <a class="button secondary" href="#predictions">Prediction status</a>
-      </div>
+    <section class="hero short green">
+      <h1>Beyond the <br>box score.</h1>
+      <p class="lead">Our game forecasts are still in development. The hockey simulator works now: set the expected goals and play it out.</p>
     </section>
 
-    <section id="predictions">
-      <h2>Predictions</h2>
-      <div class="panel">
-        <div class="eyebrow">Awaiting validated data</div>
-        <h3>No live forecasts published yet.</h3>
-        <p>Future forecasts will include model version, publication time and estimated probabilities. We will not display fabricated picks or performance statistics.</p>
-      </div>
-    </section>
-
-    <section id="simulator">
-      <div class="eyebrow">Interactive demo / Hockey</div>
-      <h2>Game simulation sandbox</h2>
-      <div class="grid">
-        <form class="panel" id="sim">
-          <h3>Regulation scoring assumptions</h3>
-          <label>Home expected goals
-            <input id="home" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="3.4" required>
-          </label>
-          <label>Away expected goals
-            <input id="away" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.6" required>
-          </label>
-          <button type="submit">Simulate 10,000 games</button>
-          <p>Independent Poisson scoring for 60 minutes of regulation, using the expected goals you enter (0 to 15). No overtime, shootout or live team data.</p>
-        </form>
-
-        <div class="panel">
-          <h3>Regulation results</h3>
-          <p id="sim-status" role="status">Run the simulation to see regulation outcomes.</p>
-          <div id="sim-output" hidden>
-            <div class="bar" id="bar" aria-hidden="true">
-              <span class="seg-home"></span><span class="seg-tie"></span><span class="seg-away"></span>
-            </div>
-            <table>
-              <caption class="sr-only">Regulation outcome probabilities</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Outcome after regulation</th>
-                  <th scope="col" class="num">Exact</th>
-                  <th scope="col" class="num">10,000 trials</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><span class="swatch seg-home" aria-hidden="true"></span>Home win</th>
-                  <td class="num" id="exact-home"></td>
-                  <td class="num" id="sim-home"></td>
-                </tr>
-                <tr>
-                  <th scope="row"><span class="swatch seg-tie" aria-hidden="true"></span>Tied</th>
-                  <td class="num" id="exact-tie"></td>
-                  <td class="num" id="sim-tie"></td>
-                </tr>
-                <tr>
-                  <th scope="row"><span class="swatch seg-away" aria-hidden="true"></span>Away win</th>
-                  <td class="num" id="exact-away"></td>
-                  <td class="num" id="sim-away"></td>
-                </tr>
-              </tbody>
-            </table>
-            <p>"Exact" is calculated directly from the Poisson assumptions; the bar shows these values. "10,000 trials" is a random simulation of the same assumptions and typically differs by up to about one percentage point. Tied games would go to overtime, which this demo does not model.</p>
+    <section class="carbon" id="simulator">
+      <h2 class="sr-only">Hockey simulator</h2>
+      <form class="simform" id="sim">
+        <label>Home expected goals
+          <input id="home" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="3.4" required>
+        </label>
+        <label>Away expected goals
+          <input id="away" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="2.6" required>
+        </label>
+        <button type="submit">Simulate 10,000 games</button>
+      </form>
+      <p class="note" id="sim-status" role="status">Run the simulation to see regulation outcomes.</p>
+      <div id="sim-output" hidden>
+        <div class="outcome" id="bar" aria-hidden="true">
+          <div class="seg-home"><p>Home wins <b></b></p></div>
+          <div class="seg-tie"><p>Tied <b></b></p></div>
+          <div class="seg-away"><p>Away wins <b></b></p></div>
+        </div>
+        <div class="pair">
+          <div>
+            <p class="note">This is a demo, not a forecast. It uses only the goals you enter (0 to 15): no team data, 60 minutes of regulation, and no overtime or shootout.</p>
+            <p class="note">Exact is worked out from the scoring formula (independent Poisson), and sets the block widths. 10,000 games is a random run of the same formula, usually within about one point.</p>
           </div>
+          <table>
+            <caption class="sr-only">Regulation outcome probabilities</caption>
+            <thead>
+              <tr>
+                <th scope="col">After 60 minutes</th>
+                <th scope="col" class="num">Exact</th>
+                <th scope="col" class="num">10,000 games</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Home wins</th>
+                <td class="num" id="exact-home"></td>
+                <td class="num" id="sim-home"></td>
+              </tr>
+              <tr>
+                <th scope="row">Tied</th>
+                <td class="num" id="exact-tie"></td>
+                <td class="num" id="sim-tie"></td>
+              </tr>
+              <tr>
+                <th scope="row">Away wins</th>
+                <td class="num" id="exact-away"></td>
+                <td class="num" id="sim-away"></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section id="record">
-      <h2>Track Record</h2>
-      <div class="panel">
-        <h3>Performance not yet established</h3>
-        <p>Once validated forecasts are published, this section will report sample size, accuracy, Brier score, log loss and calibration. Demo simulations are excluded.</p>
+    <section class="green" id="predictions">
+      <div class="pair">
+        <h2>No live forecasts yet</h2>
+        <p>When they start, each one will carry its model version, the time it was published and its probability. We won't show made-up picks or results in the meantime.</p>
+      </div>
+    </section>
+
+    <section class="forest" id="record">
+      <div class="pair">
+        <h2>Track record</h2>
+        <p>There is nothing to report yet. Once validated forecasts are published, this section will show how many there were, how often they were right, and how well the probabilities held up (Brier score, log loss and calibration). Simulator runs never count.</p>
       </div>
     </section>
   </main>
 
-  <footer>
-    ModelTrain Sports · Every game teaches us something.
-    <p>Informational and educational use only. No guaranteed outcomes. Simulation demo is not a trained forecast.</p>
+  <footer class="forest">
+    <strong>Every game teaches us something.</strong>
+    <p>Informational and educational use only. No guaranteed outcomes. The simulator is a demo, not a trained forecast.</p>
   </footer>
   <script src="/simcore.js" defer></script>
   <script src="/sim.js" defer></script>

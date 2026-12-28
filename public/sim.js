@@ -36,14 +36,12 @@
     input.addEventListener('input', function () {
       if (output.hidden) return;
       output.hidden = true;
+      status.classList.remove('sr-only');
       status.textContent = 'Inputs changed. Run the simulation again to see regulation outcomes.';
     });
   });
 
-  form.addEventListener('submit', function (event) {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-
+  function run() {
     const homeXg = Number(homeInput.value);
     const awayXg = Number(awayInput.value);
     if (!Sim.isValidXg(homeXg) || !Sim.isValidXg(awayXg)) {
@@ -57,14 +55,25 @@
     ['home', 'tie', 'away'].forEach(function (key) {
       cells.exact[key].textContent = Sim.formatPercent(exact[key]);
       cells.sim[key].textContent = Sim.formatPercent(sim.shares[key]);
-      // Bar shows the exact model probabilities; widths set via CSSOM (allowed under the CSP).
+      segs[key].querySelector('b').textContent = Sim.formatPercent(exact[key]);
+      // Blocks show the exact model probabilities; widths set via CSSOM (allowed under the CSP).
       segs[key].style.width = (exact[key] * 100).toFixed(2) + '%';
     });
 
     output.hidden = false;
+    // The blocks and table show this on screen; the sentence is for screen readers.
+    status.classList.add('sr-only');
     status.textContent =
       'Home ' + homeXg + ' xG vs away ' + awayXg + ' xG. Home regulation win ' + Sim.formatPercent(exact.home) +
       ', tie after regulation ' + Sim.formatPercent(exact.tie) +
       ', away regulation win ' + Sim.formatPercent(exact.away) + '.';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (form.reportValidity()) run();
   });
+
+  // Open with the example inputs already played out (a browser may have restored other values).
+  if (form.checkValidity()) run();
 })();
